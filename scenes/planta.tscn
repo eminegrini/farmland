@@ -1,0 +1,45 @@
+[gd_scene load_steps=8 format=3 uid="uid://p1lhaiic66ms"]
+
+[ext_resource type="Script" uid="uid://ddnovxbpu23me" path="res://scripts/planta.gd" id="1_0a6ou"]
+[ext_resource type="Texture2D" uid="uid://b7p8vtygxixu8" path="res://sprites/farmingTilesheetComplete.png" id="2_jgb6y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xn2fm"]
+atlas = ExtResource("2_jgb6y")
+region = Rect2(131, 56, 10, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fqqf3"]
+atlas = ExtResource("2_jgb6y")
+region = Rect2(114, 53, 12, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l7v54"]
+atlas = ExtResource("2_jgb6y")
+region = Rect2(97, 49, 14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gwxyx"]
+atlas = ExtResource("2_jgb6y")
+region = Rect2(131, 56, 10, 7)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fqqf3"]
+radius = 18.8405
+height = 37.6809
+
+[node name="planta" type="Area2D"]
+texture_filter = 1
+scale = Vector2(1, 1.00552)
+script = ExtResource("1_0a6ou")
+sprites_de_crecimiento = Array[Texture2D]([SubResource("AtlasTexture_xn2fm"), SubResource("AtlasTexture_fqqf3"), SubResource("AtlasTexture_l7v54")])
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(4.76837e-07, 0)
+scale = Vector2(2.07489, 1.95476)
+texture = SubResource("AtlasTexture_gwxyx")
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(0.530773, 0.530773)
+shape = SubResource("CapsuleShape2D_fqqf3")
+
+[node name="Label" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
